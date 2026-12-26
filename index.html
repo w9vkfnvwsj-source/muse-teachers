@@ -217,7 +217,7 @@ function start(){
   show(2);
 }
 function go(n){show(n);}
-function checkGame(){let a={g1:'b',g2:'a',g3:'b',g4:'b'},r=scoreForm(a),f=document.getElementById('gameFeedback');if(r.score>=3){gamePassed=true;f.textContent='ممتاز! حصلتِ على '+r.score+' من 4 نقاط. انتقلي إلى الاختبار البعدي.';f.style.color='#168b55';}else{f.textContent='نتيجتك '+r.score+' من 4. حاولي مرة أخرى.';f.style.color='#a45a20';}}
+function checkGame(){let a={g1:'b',g2:'a',g3:'b',g4:'b'},r=scoreForm(a),f=document.getElementById('gameFeedback');if(r.score>=3){gamePassed=true;f.textContent='ممتاز! حصلتِ على '+r.score+' من 4 نقاط. جارٍ نقلك إلى الاختبار البعدي...';f.style.color='#168b55';setTimeout(()=>show(4),700);}else{f.textContent='نتيجتك '+r.score+' من 4. حاولي مرة أخرى.';f.style.color='#a45a20';}}
 function grade(){
   if(!gamePassed){alert("أكملي لعبة المواقف أولًا.");return;}
   const answered=document.querySelectorAll('#quiz input:checked').length;
