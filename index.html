@@ -111,15 +111,13 @@ header{background:linear-gradient(115deg,rgba(55,25,94,.97),rgba(126,77,190,.93)
 <img src="https://iphonesoft.fr/images/appstore/6760173601/muse-from-meta-iphone.jpg" alt="واجهة تطبيق Muse from Meta الحقيقية" loading="lazy">
 <div><b>تعرّفي على Muse الحقيقي</b><small>لقطات من التطبيق قبل بدء الرحلة التعليمية</small></div>
 </div>
-<p class="lead">ابدئي بالاختبار القبلي دون كتابة الاسم. إجاباتك مجهولة، وسيُستخدم رمز عشوائي لمقارنة نتيجتك القبلية والبعدية.</p>
+<p class="lead">ابدئي بالاختبار القبلي المكوّن من أربعة أسئلة دون كتابة الاسم. إجاباتك مجهولة، وسيُستخدم رمز عشوائي لمقارنة نتيجتك القبلية والبعدية.</p>
 <div class="note">لا تكتبي اسمك أو اسم المدرسة في الاختبارات. الإحصاءات العامة لا تعرض أي أسماء.</div>
 <div id="preQuiz">
 <div class="quizq"><b>١. ما أفضل وصف لمساعد Muse؟</b><label class="option"><input type="radio" name="p1" value="a"> لعبة إلكترونية</label><label class="option"><input type="radio" name="p1" value="b"> مساعد ذكي يساعد في إنجاز المهام</label><label class="option"><input type="radio" name="p1" value="c"> سجل درجات</label></div>
 <div class="quizq"><b>٢. ما الذي يجعل الطلب للمساعد واضحًا؟</b><label class="option"><input type="radio" name="p2" value="a"> تحديد الهدف والسياق والتفاصيل</label><label class="option"><input type="radio" name="p2" value="b"> كلمة واحدة فقط</label><label class="option"><input type="radio" name="p2" value="c"> ترك المطلوب غامضًا</label></div>
 <div class="quizq"><b>٣. كيف نتعامل مع إجابة أنشأها الذكاء الاصطناعي؟</b><label class="option"><input type="radio" name="p3" value="a"> نعتمدها مباشرة</label><label class="option"><input type="radio" name="p3" value="b"> نراجعها ونتحقق منها</label><label class="option"><input type="radio" name="p3" value="c"> نرسلها دون قراءة</label></div>
 <div class="quizq"><b>٤. أي بيانات يجب عدم مشاركتها؟</b><label class="option"><input type="radio" name="p4" value="a"> عنوان درس عام</label><label class="option"><input type="radio" name="p4" value="b"> فكرة نشاط</label><label class="option"><input type="radio" name="p4" value="c"> أسماء الطلاب ودرجاتهم وأرقامهم</label></div>
-<div class="quizq"><b>٥. ما أفضل طريقة لاستخدام Muse لإعداد رسالة لولي أمر؟</b><label class="option"><input type="radio" name="p5" value="a"> طلب صياغة مهذبة مع توضيح الهدف والسياق</label><label class="option"><input type="radio" name="p5" value="b"> إرسال معلومات الطالب الحساسة كاملة</label><label class="option"><input type="radio" name="p5" value="c"> نسخ أول إجابة دون مراجعة</label></div>
-<div class="quizq"><b>٦. من المسؤول عن مراجعة المخرجات قبل استخدامها؟</b><label class="option"><input type="radio" name="p6" value="a"> التطبيق وحده</label><label class="option"><input type="radio" name="p6" value="b"> المعلم أو المعلمة</label><label class="option"><input type="radio" name="p6" value="c"> لا أحد</label></div>
 </div>
 <div class="note" style="margin-top:18px">الهدف: توظيف مساعد Muse للذكاء الاصطناعي في إعداد رسائل واضحة، وتنظيم الأفكار، ودعم التواصل المهني مع الطلاب وأولياء الأمور.</div>
 <div class="actions"><span></span><button class="primary" onclick="start()">إرسال الاختبار القبلي والبدء ←</button></div>
@@ -173,7 +171,7 @@ header{background:linear-gradient(115deg,rgba(55,25,94,.97),rgba(126,77,190,.93)
 </section>
 
 <section class="card hidden" id="s4">
-<h2>المرحلة الرابعة: الاختبار البعدي</h2><p class="lead">أجيبي عن الأسئلة الستة. يلزمك ٤ إجابات صحيحة على الأقل للحصول على الشهادة.</p>
+<h2>المرحلة الرابعة: الاختبار البعدي</h2><p class="lead">أجيبي عن الأسئلة الثمانية. يلزمك ٤ إجابات صحيحة على الأقل للحصول على الشهادة.</p>
 <form id="quiz">
 <div class="quizq"><b>١. ما Muse؟</b><label class="option"><input type="radio" name="q1" value="a"> تطبيق ألعاب فقط.</label><label class="option"><input type="radio" name="q1" value="b"> مساعد شخصي ذكي من Meta يساعد في إنجاز المهام.</label><label class="option"><input type="radio" name="q1" value="c"> برنامج لكتابة الدرجات فقط.</label></div>
 <div class="quizq"><b>٢. ما الذي يجعل الطلب واضحًا؟</b><label class="option"><input type="radio" name="q2" value="a"> تحديد الهدف والجمهور والتفاصيل والنبرة.</label><label class="option"><input type="radio" name="q2" value="b"> كتابة كلمة واحدة.</label><label class="option"><input type="radio" name="q2" value="c"> عدم توضيح المطلوب.</label></div>
@@ -181,6 +179,8 @@ header{background:linear-gradient(115deg,rgba(55,25,94,.97),rgba(126,77,190,.93)
 <div class="quizq"><b>٤. ماذا نفعل قبل إرسال رسالة صاغها Muse؟</b><label class="option"><input type="radio" name="q4" value="a"> نرسلها دون مراجعة.</label><label class="option"><input type="radio" name="q4" value="b"> نراجع الدقة والأسلوب والتفاصيل.</label><label class="option"><input type="radio" name="q4" value="c"> نعتبرها قرارًا رسميًا.</label></div>
 <div class="quizq"><b>٥. أي مما يلي لا ينبغي مشاركته؟</b><label class="option"><input type="radio" name="q5" value="a"> عنوان درس عام.</label><label class="option"><input type="radio" name="q5" value="b"> فكرة نشاط.</label><label class="option"><input type="radio" name="q5" value="c"> أسماء الطلاب ودرجاتهم وأرقام أولياء الأمور.</label></div>
 <div class="quizq"><b>٦. إذا لم يظهر خيار ربط واتساب، ماذا نفعل؟</b><label class="option"><input type="radio" name="q6" value="a"> نبحث عن رابط مجهول.</label><label class="option"><input type="radio" name="q6" value="b"> نتحقق من التوفر والتحديثات ونتبع مركز المساعدة الرسمي.</label><label class="option"><input type="radio" name="q6" value="c"> نشارك كلمة المرور.</label></div>
+<div class="quizq"><b>٧. كيف يمكن للمعلمة الاستفادة من Muse في إعداد نشاط؟</b><label class="option"><input type="radio" name="q7" value="a"> طلب أفكار مناسبة للهدف والعمر ثم مراجعتها.</label><label class="option"><input type="radio" name="q7" value="b"> نسخ أي نشاط دون التأكد من ملاءمته.</label><label class="option"><input type="radio" name="q7" value="c"> إدخال بيانات الطلاب الخاصة.</label></div>
+<div class="quizq"><b>٨. ما التصرف الصحيح عند استخدام محتوى أنشأه Muse؟</b><label class="option"><input type="radio" name="q8" value="a"> اعتباره صحيحًا دائمًا.</label><label class="option"><input type="radio" name="q8" value="b"> نشره دون قراءة.</label><label class="option"><input type="radio" name="q8" value="c"> مراجعته وتعديله بما يناسب السياق.</label></div>
 
 </form><div id="feedback" class="feedback" aria-live="polite"></div>
 <div class="actions"><button class="secondary" onclick="go(3)">→ السابق</button><button class="primary" onclick="grade()">اعرض نتيجتي</button></div>
@@ -199,8 +199,8 @@ header{background:linear-gradient(115deg,rgba(55,25,94,.97),rgba(126,77,190,.93)
 <script>
 // بعد نشر خدمة Google Apps Script ضعي رابطها هنا.
 const API_URL = "https://script.google.com/macros/s/AKfycbyt8z5_9T-Vo3LnviTBSLfqVAU76WjcGP1UbggsELQDdEgeksysIPypMGdFdNfIMan_/exec";
-const PRE_ANS={p1:"b",p2:"a",p3:"b",p4:"c",p5:"a",p6:"b"};
-const POST_ANS={q1:"b",q2:"a",q3:"b",q4:"b",q5:"c",q6:"b"};
+const PRE_ANS={p1:"b",p2:"a",p3:"b",p4:"c"};
+const POST_ANS={q1:"b",q2:"a",q3:"b",q4:"b",q5:"c",q6:"b",q7:"a",q8:"c"};
 let participantId=localStorage.getItem("museParticipantId")||crypto.randomUUID();
 let preScore=null, gamePassed=false, postScore=null;
 localStorage.setItem("museParticipantId",participantId);
@@ -210,28 +210,42 @@ function show(n){for(let i=1;i<=5;i++)document.getElementById('s'+i).classList.t
 function scoreForm(answers){let score=0;for(const q in answers){const x=document.querySelector('input[name="'+q+'"]:checked');if(x&&x.value===answers[q])score++;}return {score,total:Object.keys(answers).length};}
 function start(){
   const answered=document.querySelectorAll('#preQuiz input:checked').length;
-  if(answered!==6){alert('أجيبي عن جميع أسئلة الاختبار القبلي.');return;}
+  if(answered!==4){alert('أجيبي عن جميع أسئلة الاختبار القبلي.');return;}
   preScore=scoreForm(PRE_ANS).score;
   // الانتقال لا يعتمد على استجابة خادم الإحصاءات؛ نحاول الحفظ في الخلفية.
-  sendData({type:"pre",participantId,score:preScore,total:6}).catch(()=>{});
+  sendData({type:"pre",participantId,score:preScore,total:4}).catch(()=>{});
   show(2);
 }
 function go(n){show(n);}
-function checkGame(){let a={g1:'b',g2:'a',g3:'b',g4:'b'},r=scoreForm(a),f=document.getElementById('gameFeedback');if(r.score>=3){gamePassed=true;f.textContent='ممتاز! حصلتِ على '+r.score+' من 4 نقاط. جارٍ نقلك إلى الاختبار البعدي...';f.style.color='#168b55';setTimeout(()=>show(4),700);}else{f.textContent='نتيجتك '+r.score+' من 4. حاولي مرة أخرى.';f.style.color='#a45a20';}}
+function checkGame(){
+  const answers={g1:'b',g2:'a',g3:'b',g4:'b'};
+  const result=scoreForm(answers);
+  const feedback=document.getElementById('gameFeedback');
+  if(result.score>=3){
+    gamePassed=true;
+    feedback.style.color='#168b55';
+    feedback.innerHTML='ممتاز! حصلتِ على '+result.score+' من 4 نقاط. <button type="button" class="primary" style="display:block;margin:14px auto 0" onclick="show(4)">الانتقال إلى الاختبار البعدي ←</button>';
+    // الانتقال مباشرة دون انتظار أو اعتماد على حفظ الإحصاءات.
+    show(4);
+  }else{
+    feedback.textContent='نتيجتك '+result.score+' من 4. تحتاجين إلى 3 نقاط على الأقل. حاولي مرة أخرى.';
+    feedback.style.color='#a45a20';
+  }
+}
 function grade(){
   if(!gamePassed){alert("أكملي لعبة المواقف أولًا.");return;}
   const answered=document.querySelectorAll('#quiz input:checked').length;
-  if(answered!==6){alert('أجيبي عن جميع أسئلة الاختبار البعدي.');return;}
+  if(answered!==8){alert('أجيبي عن جميع أسئلة الاختبار البعدي.');return;}
   postScore=scoreForm(POST_ANS).score;
   const f=document.getElementById('feedback');
   const cert=document.querySelector('.certificate');
-  sendData({type:"post",participantId,preScore,postScore,total:6}).catch(()=>{});
+  sendData({type:"post",participantId,preScore,postScore,total:8}).catch(()=>{});
   if(postScore>=4){
-    f.textContent='أحسنتِ! نتيجتك '+postScore+' من 6 — اجتزتِ الاختبار.';
+    f.textContent='أحسنتِ! نتيجتك '+postScore+' من 8 — اجتزتِ الاختبار.';
     f.style.color='#168b55';
     if(cert) cert.style.display='block';
   }else{
-    f.textContent='نتيجتك '+postScore+' من 6. لم تصلي لدرجة الاجتياز (4 من 6). ستظهر لك الإحصاءات العامة، ويمكنك مراجعة الشرح وإعادة المحاولة.';
+    f.textContent='نتيجتك '+postScore+' من 8. لم تصلي لدرجة الاجتياز (4 من 8). ستظهر لك الإحصاءات العامة، ويمكنك مراجعة الشرح وإعادة المحاولة.';
     f.style.color='#a45a20';
     if(cert) cert.style.display='none';
   }
