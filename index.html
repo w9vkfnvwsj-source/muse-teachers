@@ -86,7 +86,6 @@ header{background:linear-gradient(115deg,rgba(55,25,94,.97),rgba(126,77,190,.93)
 .certname{color:#7c3aed}
 .muse-cover{background:#f5efff;border-color:#e4d7f3}
 .photo-card{background:#eee5f8}
-.stat-row{margin:18px 0;text-align:right}.stat-label{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:7px;font-size:14px}.stat-label b{color:var(--navy);white-space:nowrap}.stat-track{height:13px;border-radius:20px;background:#e9e3f1;overflow:hidden}.stat-track span{display:block;height:100%;width:0;background:linear-gradient(90deg,#b99adf,#7b4bc0);border-radius:20px;transition:width .6s ease}.visual h3{margin-top:0}
 </style>
 </head>
 <body>
@@ -191,14 +190,7 @@ header{background:linear-gradient(115deg,rgba(55,25,94,.97),rgba(126,77,190,.93)
 <h2>إحصاءات البرنامج العامة</h2>
 <p class="lead">تُعرض النتائج مجمّعة فقط دون أسماء أو إجابات فردية.</p>
 <div class="grid" id="statsGrid"><div class="tile"><h3 id="statTotal">—</h3><p>إجمالي المشاركين</p></div><div class="tile"><h3 id="statCount">—</h3><p>أكملوا الاختبارين</p></div><div class="tile"><h3 id="statPreCount">—</h3><p>أكملوا القبلي</p></div><div class="tile"><h3 id="statPostCount">—</h3><p>أكملوا البعدي</p></div><div class="tile"><h3 id="statPre">—</h3><p>متوسط الاختبار القبلي</p></div><div class="tile"><h3 id="statPost">—</h3><p>متوسط الاختبار البعدي</p></div><div class="tile"><h3 id="statGain">—</h3><p>مقدار التحسن</p></div><div class="tile"><h3 id="statPass">—</h3><p>اجتازوا الاختبار البعدي</p></div><div class="tile"><h3 id="statFail">—</h3><p>لم يجتازوا الاختبار البعدي</p></div><div class="tile"><h3 id="statPassRate">—</h3><p>نسبة الاجتياز</p></div></div>
-<div class="visual" id="statsBars" aria-live="polite">
-<h3>مقارنة النتائج بالنسب المئوية</h3>
-<div class="stat-row"><div class="stat-label"><span>متوسط الاختبار القبلي</span><b id="prePct">—</b></div><div class="stat-track"><span id="preBar"></span></div></div>
-<div class="stat-row"><div class="stat-label"><span>متوسط الاختبار البعدي</span><b id="postPct">—</b></div><div class="stat-track"><span id="postBar"></span></div></div>
-<div class="stat-row"><div class="stat-label"><span>نسبة الاجتياز</span><b id="passPct">—</b></div><div class="stat-track"><span id="passBar"></span></div></div>
-<div class="stat-row"><div class="stat-label"><span>إكمال الاختبارين من إجمالي المشاركات</span><b id="completePct">—</b></div><div class="stat-track"><span id="completeBar"></span></div></div>
-</div>
-<div class="note" id="statsNote">جارٍ تحميل الإحصاءات المجمّعة…</div>
+<div class="note" id="statsNote">الإحصاءات المشتركة تحتاج ربط قاعدة البيانات ونشر خدمة الاستقبال.</div>
 <div class="certificate"><div style="font-size:42px">🏅</div><p style="color:#68409b;font-weight:bold;letter-spacing:2px">شهادة اجتياز</p><h2>المعلم الذكي مع Muse</h2><p>تشهد إدارة المدرسة بأن</p><label class="no-print" for="certNameInput">اكتبي اسمك للشهادة فقط (لا يُرسل مع إجابات الاختبار)</label><input class="no-print" id="certNameInput" placeholder="اسم المتدربة" oninput="document.getElementById('certName').textContent=this.value||'اسم المتدربة'"><div class="certname" id="certName">اسم المتدربة</div><p>يسرّنا إتمامك رحلة التعلم التفاعلية.</p><p>قد أتم المراحل الخمس واجتاز الألعاب والاختبار التفاعلي بنجاح، وأظهر معرفة بأساسيات توظيف Muse بمسؤولية في دعم العمل والتواصل.</p><div style="display:flex;justify-content:space-around;gap:20px;flex-wrap:wrap;margin-top:35px"><div><b>إعداد المعلمة</b><br>حياة الغامدي</div><div><b>مديرة المدرسة</b><br>عهود العتيبي</div></div><p style="margin-top:35px;color:#68409b">مع تمنياتنا لكم بمزيد من التميز والإبداع</p></div>
 <div class="actions no-print"><button class="secondary" onclick="go(4)">→ العودة للاختبار</button><button class="primary" onclick="window.print()">🖨️ تحميل / حفظ الشهادة PDF</button></div>
 </section>
@@ -206,35 +198,14 @@ header{background:linear-gradient(115deg,rgba(55,25,94,.97),rgba(126,77,190,.93)
 <footer>محتوى تدريبي توعوي — استخدم الذكاء الاصطناعي بمسؤولية، واجعل خصوصية الطلاب أولوية.</footer>
 <script>
 // بعد نشر خدمة Google Apps Script ضعي رابطها هنا.
-const API_URL = "https://script.google.com/macros/s/AKfycbwM-50fZHYbqjwwT0OZtSusPNdPGnx_oavXi5De2ppa1RuJZu2RbI6qRORh03D3M5OIig/exec";
+const API_URL = "https://script.google.com/macros/s/AKfycbzV39G_EXppYvSdYAwhclFTHxjEUbcSm4rcKX77vkKjUfSoMXI4WAzb_b5IlWqmU8d8XA/exec";
 const PRE_ANS={p1:"b",p2:"a",p3:"b",p4:"c"};
 const POST_ANS={q1:"b",q2:"a",q3:"b",q4:"b",q5:"c",q6:"b",q7:"a",q8:"c"};
 let participantId=localStorage.getItem("museParticipantId")||crypto.randomUUID();
 let preScore=null, gamePassed=false, postScore=null;
 localStorage.setItem("museParticipantId",participantId);
 async function sendData(payload){if(!API_URL)return {ok:false,local:true};try{await fetch(API_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});return {ok:true};}catch(e){return {ok:false,error:String(e)};}}
-function loadStats(){
-  const note=document.getElementById("statsNote");
-  if(!API_URL){note.textContent="رابط الإحصاءات غير مضبوط.";return;}
-  window.museStatsCallback=function(s){
-    if(!s||s.ok===false){note.textContent="تعذر قراءة بيانات الإحصاءات من جدول المشاركات.";return;}
-    const n=v=>Number.isFinite(Number(v))?Number(v):0;
-    const pct=v=>Math.max(0,Math.min(100,Math.round(n(v))));
-    const put=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
-    const bar=(id,value)=>{const el=document.getElementById(id);if(el)el.style.width=pct(value)+"%";};
-    const total=n(s.totalParticipants??s.count), completed=n(s.completedCount??s.count);
-    put("statTotal",total);put("statCount",completed);put("statPreCount",n(s.preCount));put("statPostCount",n(s.postCount));
-    put("statPre",pct(s.preAverage)+"%");put("statPost",pct(s.postAverage)+"%");
-    put("statGain",(n(s.gain)>0?"+":"")+n(s.gain)+"%");put("statPass",n(s.passCount));put("statFail",n(s.failCount));put("statPassRate",pct(s.passRate)+"%");
-    const completion=total?Math.round(completed/total*100):0;
-    put("prePct",pct(s.preAverage)+"%");put("postPct",pct(s.postAverage)+"%");put("passPct",pct(s.passRate)+"%");put("completePct",completion+"%");
-    bar("preBar",s.preAverage);bar("postBar",s.postAverage);bar("passBar",s.passRate);bar("completeBar",completion);
-    note.textContent="تشمل جميع السجلات الموجودة في جدول البيانات، القديمة والجديدة — آخر تحديث: "+(s.updatedAt||"الآن")+". النتائج مجهولة الهوية.";
-  };
-  const old=document.getElementById("museStatsScript");if(old)old.remove();
-  const script=document.createElement("script");script.id="museStatsScript";script.src=API_URL+"?action=stats&callback=museStatsCallback";
-  script.onerror=()=>note.textContent="تعذر تحميل الإحصاءات. تحققي من نشر رابط Apps Script وصلاحية الوصول.";document.body.appendChild(script);
-}
+function loadStats(){if(!API_URL){document.getElementById("statsNote").textContent="الإحصاءات المشتركة غير مفعلة.";return;}window.museStatsCallback=function(s){const put=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};put("statTotal",s.totalParticipants??s.count??0);put("statCount",s.completedCount??s.count??0);put("statPreCount",s.preCount??0);put("statPostCount",s.postCount??0);put("statPre",(s.preAverage??0)+"%");put("statPost",(s.postAverage??0)+"%");put("statGain",(s.gain??0)+" نقطة");put("statPass",s.passCount??0);put("statFail",s.failCount??0);put("statPassRate",(s.passRate??0)+"%");document.getElementById("statsNote").textContent="آخر تحديث: "+(s.updatedAt||"الآن")+" — تشمل النتائج القديمة والجديدة، دون أسماء.";};const old=document.getElementById("museStatsScript");if(old)old.remove();const script=document.createElement("script");script.id="museStatsScript";script.src=API_URL+"?action=stats&callback=museStatsCallback";script.onerror=()=>document.getElementById("statsNote").textContent="تعذر تحميل الإحصاءات. تحققي من نشر رابط قاعدة البيانات.";document.body.appendChild(script);}
 function show(n){for(let i=1;i<=5;i++)document.getElementById('s'+i).classList.toggle('hidden',i!==n);for(let i=1;i<=5;i++)document.getElementById('p'+i).classList.toggle('active',i<=n);window.scrollTo({top:0,behavior:'smooth'});if(n===5)loadStats();}
 function scoreForm(answers){let score=0;for(const q in answers){const x=document.querySelector('input[name="'+q+'"]:checked');if(x&&x.value===answers[q])score++;}return {score,total:Object.keys(answers).length};}
 function start(){
