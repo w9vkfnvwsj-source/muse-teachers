@@ -4,45 +4,45 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>رحلة المعلم مع Muse</title>
 <style>
-:root{--navy:#17324d;--teal:#168b83;--mint:#e9f7f3;--gold:#e9b95b;--ink:#263746;--muted:#637585;--paper:#fff;--line:#dce8e7}
+:root{--navy:#4b247c;--teal:#8b5cf6;--mint:#f1eafe;--gold:#c4a1ff;--ink:#302344;--muted:#746786;--paper:#fff;--line:#e4d8f3}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#f1faf8,#f7f5ee);font-family:Tahoma,Arial,sans-serif;color:var(--ink);line-height:1.8}
 header{background:var(--navy);color:white;padding:26px 18px 34px;text-align:center}
 header .tag{display:inline-block;border:1px solid #ffffff66;border-radius:99px;padding:3px 14px;font-size:13px}
 h1{font-size:clamp(25px,5vw,39px);margin:10px 0 2px}header p{margin:0;color:#dbe9f1}
 main{max-width:850px;margin:-18px auto 50px;padding:0 14px}
 .progress{display:flex;gap:7px;margin:0 auto 16px;max-width:620px}
-.progress span{height:7px;flex:1;border-radius:10px;background:#d5e4e1}.progress span.active{background:var(--teal)}
+.progress span{height:7px;flex:1;border-radius:10px;background:#e7ddf3}.progress span.active{background:var(--teal)}
 .steps{display:flex;justify-content:space-between;gap:5px;max-width:620px;margin:0 auto 18px;color:var(--muted);font-size:12px;text-align:center}
 .steps b{display:block;color:var(--teal);font-size:14px}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,4vw,34px);box-shadow:0 12px 35px #17324d12}
 h2{color:var(--navy);margin:0 0 8px;font-size:25px}h3{color:var(--navy);margin:8px 0}
 .lead{color:var(--muted);margin-top:0}
 label{display:block;font-weight:bold;margin:13px 0 5px}
-input{width:100%;padding:13px;border:1px solid #cbdad8;border-radius:12px;font:inherit;background:#fbfdfc}
+input{width:100%;padding:13px;border:1px solid #d9c9eb;border-radius:12px;font:inherit;background:#fbfdfc}
 button{border:0;border-radius:13px;padding:12px 22px;font:inherit;font-weight:bold;cursor:pointer}
-.primary{background:var(--teal);color:white}.secondary{background:#eaf2f1;color:var(--navy)}.actions{display:flex;gap:10px;justify-content:space-between;margin-top:25px;flex-wrap:wrap}
-.hidden{display:none!important}.note{background:#fff7e6;border-right:4px solid var(--gold);padding:12px 15px;border-radius:10px;font-size:14px}
+.primary{background:var(--teal);color:white}.secondary{background:#f0e8fb;color:var(--navy)}.actions{display:flex;gap:10px;justify-content:space-between;margin-top:25px;flex-wrap:wrap}
+.hidden{display:none!important}.note{background:#f5efff;border-right:4px solid var(--gold);padding:12px 15px;border-radius:10px;font-size:14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:18px 0}
 .tile{background:var(--mint);border:1px solid #d4ece5;border-radius:16px;padding:15px}
 .tile .emoji{font-size:29px}.tile p{margin:3px 0;font-size:14px}
-.visual{background:#f5faf9;border:1px solid var(--line);border-radius:18px;padding:15px;margin:14px 0;text-align:center}
+.visual{background:#faf7ff;border:1px solid var(--line);border-radius:18px;padding:15px;margin:14px 0;text-align:center}
 .flow{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap}
-.bubble{background:white;border:1px solid #cfe1de;border-radius:14px;padding:10px 13px;min-width:115px}
+.bubble{background:white;border:1px solid #dfd0f1;border-radius:14px;padding:10px 13px;min-width:115px}
 .arrow{color:var(--teal);font-size:22px;font-weight:bold}
 .phone{width:min(100%,270px);margin:12px auto;background:#fff;border:7px solid #243b4b;border-radius:26px;padding:12px;box-shadow:0 5px 16px #17324d22}
-.chat{background:#e8f7df;padding:9px;border-radius:12px;text-align:right;margin:7px 0;font-size:13px}
+.chat{background:#f0e8fb;padding:9px;border-radius:12px;text-align:right;margin:7px 0;font-size:13px}
 .quizq{border:1px solid var(--line);padding:15px;border-radius:15px;margin:14px 0}
-.option{display:block;background:#f5f9f8;padding:10px 12px;border-radius:10px;margin:8px 0;cursor:pointer}
+.option{display:block;background:#f7f2fc;padding:10px 12px;border-radius:10px;margin:8px 0;cursor:pointer}
 .option input{width:auto;margin-left:8px}
 .feedback{font-weight:bold;margin-top:8px}
-.certificate{border:8px double #c6a45c;padding:25px;text-align:center;background:#fffdf6;border-radius:10px}
-.certificate h2{font-size:32px;color:#98702c}.certname{font-size:27px;font-weight:bold;color:var(--teal);border-bottom:1px solid #c6a45c;display:inline-block;padding:4px 24px}
+.certificate{border:8px double #b99adf;padding:25px;text-align:center;background:#fffdf6;border-radius:10px}
+.certificate h2{font-size:32px;color:#68409b}.certname{font-size:27px;font-weight:bold;color:var(--teal);border-bottom:1px solid #b99adf;display:inline-block;padding:4px 24px}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
-@media print{body{background:white}.no-print,header,.progress,.steps,footer{display:none!important}main{margin:0;max-width:none}.card{box-shadow:none;border:0;padding:0}.certificate{min-height:90vh;display:flex;flex-direction:column;justify-content:center}}
+@media print{#statsGrid,#statsNote,main>section#s5>h2,main>section#s5>.lead{display:none!important}body{background:white}.no-print,header,.progress,.steps,footer{display:none!important}main{margin:0;max-width:none}.card{box-shadow:none;border:0;padding:0}.certificate{min-height:90vh;display:flex;flex-direction:column;justify-content:center}}
 
-:root{--navy:#17324d;--teal:#168b83;--mint:#e9f7f3;--gold:#e9b95b;--ink:#263746;--muted:#637585;--paper:#fff;--line:#dce8e7}
-body{background:radial-gradient(circle at 8% 8%,#e2f4ef 0,transparent 28%),linear-gradient(145deg,#f1faf8,#f7f5ee)}
-header{position:relative;overflow:hidden;background:linear-gradient(115deg,rgba(16,43,67,.96),rgba(22,112,111,.91)),url('https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1600&q=85') center/cover}
+:root{--navy:#4b247c;--teal:#8b5cf6;--mint:#f1eafe;--gold:#c4a1ff;--ink:#302344;--muted:#746786;--paper:#fff;--line:#e4d8f3}
+body{background:radial-gradient(circle at 8% 8%,#efe5ff 0,transparent 30%),linear-gradient(145deg,#f8f3ff,#f3edfb)}
+header{position:relative;overflow:hidden;background:linear-gradient(115deg,rgba(55,25,94,.97),rgba(126,77,190,.93)),url('https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1600&q=85') center/cover}
 header:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #ffffff30;border-radius:50%;left:-65px;top:-95px;box-shadow:0 0 0 24px #ffffff0c,0 0 0 48px #ffffff08}
 .header-inner{position:relative;z-index:1;max-width:850px;margin:auto}
 .header-mark{font-size:38px;margin-bottom:4px;filter:drop-shadow(0 5px 12px #0004)}
@@ -52,10 +52,18 @@ header:after{content:"";position:absolute;width:220px;height:220px;border:1px so
 .header-name strong{font-size:15px;color:#fff}
 .hero-photo{width:100%;height:190px;object-fit:cover;border-radius:18px;margin:14px 0 4px;box-shadow:0 10px 24px #17324d20}
 .photo-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
-.photo-card{position:relative;overflow:hidden;border-radius:17px;min-height:150px;background:#dcebe7}
+.photo-card{position:relative;overflow:hidden;border-radius:17px;min-height:150px;background:#eee5f8}
 .photo-card img{width:100%;height:160px;object-fit:cover;display:block}
 .photo-card span{position:absolute;right:10px;bottom:10px;background:#102b43dc;color:#fff;border-radius:10px;padding:5px 10px;font-size:13px}
 .staff-strip{margin:18px auto 0;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.muse-cover{display:flex;align-items:center;gap:14px;background:#f5efff;border:1px solid #e4d7f3;border-radius:16px;padding:10px;margin:12px 0 18px}
+.muse-cover img{width:112px;height:112px;object-fit:cover;object-position:center;border-radius:12px;background:white}
+.muse-cover b,.muse-cover small{display:block}.muse-cover b{color:var(--navy)}.muse-cover small{font-size:12px;color:var(--muted)}
+.muse-shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.muse-shots figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px;overflow:hidden}
+.muse-shots img{width:100%;height:320px;object-fit:contain;display:block;border-radius:10px;background:#f6f1fb}
+.muse-shots figcaption{font-size:12px;color:var(--muted);padding:7px 3px 2px}
+@media(max-width:520px){.muse-shots{grid-template-columns:1fr}.muse-shots img{height:300px}.muse-cover img{width:92px;height:92px}}
 .staff-pill{background:#ffffff14;border:1px solid #ffffff35;border-radius:999px;padding:5px 13px;font-size:13px}
 .card{box-shadow:0 15px 38px #17324d16}
 .tile{transition:transform .2s,box-shadow .2s}
@@ -64,11 +72,25 @@ button{transition:transform .15s,filter .15s}
 button:hover{filter:brightness(1.04);transform:translateY(-1px)}
 @media(max-width:520px){.photo-grid{grid-template-columns:1fr}.photo-card img{height:145px}.hero-photo{height:150px}.header-name{min-width:145px}}
 
+
+/* Final purple theme overrides */
+:root{--navy:#4b247c;--teal:#8b5cf6;--mint:#f1eafe;--gold:#b99adf;--ink:#302344;--muted:#746786;--paper:#fff;--line:#e4d8f3}
+body{background:radial-gradient(circle at 8% 8%,#efe5ff 0,transparent 30%),linear-gradient(145deg,#faf7ff,#f3edfb)}
+header{background:linear-gradient(115deg,rgba(55,25,94,.97),rgba(126,77,190,.93)),url('https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1600&q=85') center/cover}
+.primary{background:var(--teal)}
+.secondary,.option{background:#f4edfc;color:#4b247c}
+.tile,.visual{background:#faf7ff;border-color:#e4d8f3}
+.note{background:#f5efff;border-right-color:#a78bfa}
+.certificate{border-color:#b99adf;background:#fdfaff}
+.certificate h2{color:#68409b}
+.certname{color:#7c3aed}
+.muse-cover{background:#f5efff;border-color:#e4d7f3}
+.photo-card{background:#eee5f8}
 </style>
 </head>
 <body>
 <header><div class="header-inner">
-<div class="header-mark">✦ 📚 ✦</div>
+<div class="header-mark">✦ 💜 ✦</div>
 <span class="tag">رحلة تعلم تفاعلية • ٥ مراحل</span>
 <h1>المعلم الذكي مع Muse</h1>
 <p>رحلة ملهمة نحو توظيف الذكاء الاصطناعي في التعليم</p>
@@ -80,21 +102,38 @@ button:hover{filter:brightness(1.04);transform:translateY(-1px)}
 </div></header>
 <main>
 <div class="progress no-print"><span id="p1" class="active"></span><span id="p2"></span><span id="p3"></span><span id="p4"></span><span id="p5"></span></div>
-<div class="steps no-print"><div><b>١</b>التسجيل</div><div><b>٢</b>اكتشف Muse</div><div><b>٣</b>لعبة المواقف</div><div><b>٤</b>اختبار المعرفة</div><div><b>٥</b>الشهادة</div></div>
+<div class="steps no-print"><div><b>١</b>الاختبار القبلي</div><div><b>٢</b>اكتشف Muse</div><div><b>٣</b>لعبة المواقف</div><div><b>٤</b>الاختبار البعدي</div><div><b>٥</b>الإحصاءات والشهادة</div></div>
 
 <section class="card" id="s1">
 <h2>أهلًا بك في رحلة Muse!</h2>
-<img class="hero-photo" src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1200&q=85" alt="بيئة تعليمية وكتب وأدوات تعلم" loading="lazy">
-<p class="lead">ابدأ بإدخال بياناتك، ثم انتقل بين المراحل حتى تحصل على شهادتك.</p>
-<label for="name">اسم المعلم / المعلمة</label><input id="name" autocomplete="name" placeholder="اكتب اسمك الكامل">
-<label for="school">اسم المدرسة</label><input id="school" placeholder="اكتب اسم المدرسة">
+<img class="hero-photo" src="https://iphonesoft.fr/images/appstore/6760173601/muse-from-meta-iphone.jpg" alt="لقطة حقيقية من واجهة تطبيق Muse from Meta" loading="lazy" style="object-fit:contain;background:#f5efff">
+<div class="muse-cover">
+<img src="https://iphonesoft.fr/images/appstore/6760173601/muse-from-meta-iphone.jpg" alt="واجهة تطبيق Muse from Meta الحقيقية" loading="lazy">
+<div><b>تعرّفي على Muse الحقيقي</b><small>لقطات من التطبيق قبل بدء الرحلة التعليمية</small></div>
+</div>
+<p class="lead">ابدئي بالاختبار القبلي دون كتابة الاسم. إجاباتك مجهولة، وسيُستخدم رمز عشوائي لمقارنة نتيجتك القبلية والبعدية.</p>
+<div class="note">لا تكتبي اسمك أو اسم المدرسة في الاختبارات. الإحصاءات العامة لا تعرض أي أسماء.</div>
+<div id="preQuiz">
+<div class="quizq"><b>١. ما أفضل وصف لمساعد Muse؟</b><label class="option"><input type="radio" name="p1" value="a"> لعبة إلكترونية</label><label class="option"><input type="radio" name="p1" value="b"> مساعد ذكي يساعد في إنجاز المهام</label><label class="option"><input type="radio" name="p1" value="c"> سجل درجات</label></div>
+<div class="quizq"><b>٢. ما الذي يجعل الطلب للمساعد واضحًا؟</b><label class="option"><input type="radio" name="p2" value="a"> تحديد الهدف والسياق والتفاصيل</label><label class="option"><input type="radio" name="p2" value="b"> كلمة واحدة فقط</label><label class="option"><input type="radio" name="p2" value="c"> ترك المطلوب غامضًا</label></div>
+<div class="quizq"><b>٣. كيف نتعامل مع إجابة أنشأها الذكاء الاصطناعي؟</b><label class="option"><input type="radio" name="p3" value="a"> نعتمدها مباشرة</label><label class="option"><input type="radio" name="p3" value="b"> نراجعها ونتحقق منها</label><label class="option"><input type="radio" name="p3" value="c"> نرسلها دون قراءة</label></div>
+<div class="quizq"><b>٤. أي بيانات يجب عدم مشاركتها؟</b><label class="option"><input type="radio" name="p4" value="a"> عنوان درس عام</label><label class="option"><input type="radio" name="p4" value="b"> فكرة نشاط</label><label class="option"><input type="radio" name="p4" value="c"> أسماء الطلاب ودرجاتهم وأرقامهم</label></div>
+</div>
 <div class="note" style="margin-top:18px">الهدف: توظيف مساعد Muse للذكاء الاصطناعي في إعداد رسائل واضحة، وتنظيم الأفكار، ودعم التواصل المهني مع الطلاب وأولياء الأمور.</div>
-<div class="actions"><span></span><button class="primary" onclick="start()">ابدأ المرحلة الأولى ←</button></div>
+<div class="actions"><span></span><button class="primary" onclick="start()">إرسال الاختبار القبلي والبدء ←</button></div>
 </section>
 
 <section class="card hidden" id="s2">
 <h2>المرحلة الثانية: تعرّف على Muse الحقيقي</h2><p class="lead">Muse from Meta هو مساعد شخصي ذكي يمكنه فهم طلباتك والمساعدة في إنجاز مهام متعددة، مع مراجعتك وموافقتك على الإجراءات.</p>
-<div class="visual"><img src="https://iphonesoft.fr/images/appstore/6760173601/muse-from-meta-iphone.jpg" alt="لقطة شاشة حقيقية لتطبيق Muse from Meta على الهاتف" style="width:min(100%,520px);border-radius:18px;display:block;margin:auto" loading="lazy"><p style="font-size:12px;color:#637585;margin-bottom:0">لقطة شاشة لتجربة Muse from Meta — صورة توضيحية من عرض التطبيق.</p><p><a href="https://apps.apple.com/us/app/muse-from-meta/id6760173601" target="_blank" rel="noopener">عرض Muse from Meta في App Store</a></p></div>
+<div class="visual muse-gallery">
+<p style="font-weight:bold;color:var(--navy);margin-top:0">صور حقيقية من واجهة Muse from Meta</p>
+<div class="muse-shots">
+<figure><img src="https://iphonesoft.fr/images/appstore/6760173601/muse-from-meta-iphone.jpg" alt="لقطات من واجهة Muse: محادثة المساعد ومراجعة إجراء قبل الموافقة" loading="lazy"><figcaption>محادثة مع Muse ومراجعة الإجراء قبل الموافقة.</figcaption></figure>
+<figure><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/5c/b1/17/5cb1173a-97a0-04c9-5ef7-ea3e53df8427/Screen03.jpg/392x696bb.jpg" alt="لقطة من تطبيق Muse على iPhone أثناء تنفيذ طلب داخل المحادثة" loading="lazy"><figcaption>مثال على التفاعل مع Muse من داخل التطبيق.</figcaption></figure>
+</div>
+<p style="font-size:12px;color:#637585;margin-bottom:0">لقطات واجهة منشورة ضمن مواد عرض التطبيق. حقوق الصور والعلامة التجارية تعود إلى أصحابها.</p>
+<p><a href="https://apps.apple.com/sa/app/muse-from-meta/id6760173601" target="_blank" rel="noopener">صفحة Muse الرسمية في App Store</a> · <a href="https://faq.whatsapp.com/1135041965850388/" target="_blank" rel="noopener">دليل Muse في واتساب</a></p>
+</div>
 <div class="photo-grid">
 <div class="photo-card"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=85" alt="التقنية والتعلم الرقمي" loading="lazy"><span>التقنية في خدمة التعليم</span></div>
 <div class="photo-card"><img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=900&q=85" alt="التخطيط والكتابة التعليمية" loading="lazy"><span>التخطيط والإبداع</span></div>
@@ -132,7 +171,7 @@ button:hover{filter:brightness(1.04);transform:translateY(-1px)}
 </section>
 
 <section class="card hidden" id="s4">
-<h2>المرحلة الرابعة: اختبار المعرفة</h2><p class="lead">أجيبي عن الأسئلة الثمانية. يلزمك ٦ إجابات صحيحة على الأقل للحصول على الشهادة.</p>
+<h2>المرحلة الرابعة: الاختبار البعدي</h2><p class="lead">أجيبي عن الأسئلة الثمانية. يلزمك ٦ إجابات صحيحة على الأقل للحصول على الشهادة.</p>
 <form id="quiz">
 <div class="quizq"><b>١. ما Muse؟</b><label class="option"><input type="radio" name="q1" value="a"> تطبيق ألعاب فقط.</label><label class="option"><input type="radio" name="q1" value="b"> مساعد شخصي ذكي من Meta يساعد في إنجاز المهام.</label><label class="option"><input type="radio" name="q1" value="c"> برنامج لكتابة الدرجات فقط.</label></div>
 <div class="quizq"><b>٢. ما الذي يجعل الطلب واضحًا؟</b><label class="option"><input type="radio" name="q2" value="a"> تحديد الهدف والجمهور والتفاصيل والنبرة.</label><label class="option"><input type="radio" name="q2" value="b"> كتابة كلمة واحدة.</label><label class="option"><input type="radio" name="q2" value="c"> عدم توضيح المطلوب.</label></div>
@@ -147,17 +186,30 @@ button:hover{filter:brightness(1.04);transform:translateY(-1px)}
 </section>
 
 <section class="card hidden" id="s5">
-<div class="certificate"><div style="font-size:42px">🏅</div><p style="color:#98702c;font-weight:bold;letter-spacing:2px">شهادة اجتياز</p><h2>المعلم الذكي مع Muse</h2><p>تشهد إدارة المدرسة بأن</p><div class="certname" id="certName">اسم المتدرب</div><p>من مدرسة <b id="certSchool">اسم المدرسة</b></p><p>قد أتم المراحل الخمس واجتاز الألعاب والاختبار التفاعلي بنجاح، وأظهر معرفة بأساسيات توظيف Muse بمسؤولية في دعم العمل والتواصل.</p><div style="display:flex;justify-content:space-around;gap:20px;flex-wrap:wrap;margin-top:35px"><div><b>إعداد المعلمة</b><br>حياة الغامدي</div><div><b>مديرة المدرسة</b><br>عهود العتيبي</div></div><p style="margin-top:35px;color:#98702c">مع تمنياتنا لكم بمزيد من التميز والإبداع</p></div>
-<div class="actions no-print"><button class="secondary" onclick="go(4)">→ العودة للاختبار</button><button class="primary" onclick="window.print()">🖨️ اطبع / احفظ الشهادة PDF</button></div>
+<h2>إحصاءات البرنامج العامة</h2>
+<p class="lead">تُعرض النتائج مجمّعة فقط دون أسماء أو إجابات فردية.</p>
+<div class="grid" id="statsGrid"><div class="tile"><h3 id="statCount">—</h3><p>عدد المشاركات المكتملة</p></div><div class="tile"><h3 id="statPre">—</h3><p>متوسط الاختبار القبلي</p></div><div class="tile"><h3 id="statPost">—</h3><p>متوسط الاختبار البعدي</p></div><div class="tile"><h3 id="statGain">—</h3><p>مقدار التحسن</p></div></div>
+<div class="note" id="statsNote">الإحصاءات المشتركة تحتاج ربط قاعدة البيانات ونشر خدمة الاستقبال.</div>
+<div class="certificate"><div style="font-size:42px">🏅</div><p style="color:#68409b;font-weight:bold;letter-spacing:2px">شهادة اجتياز</p><h2>المعلم الذكي مع Muse</h2><p>تشهد إدارة المدرسة بأن</p><label class="no-print" for="certNameInput">اكتبي اسمك للشهادة فقط (لا يُرسل مع إجابات الاختبار)</label><input class="no-print" id="certNameInput" placeholder="اسم المتدربة" oninput="document.getElementById('certName').textContent=this.value||'اسم المتدربة'"><div class="certname" id="certName">اسم المتدربة</div><p>يسرّنا إتمامك رحلة التعلم التفاعلية.</p><p>قد أتم المراحل الخمس واجتاز الألعاب والاختبار التفاعلي بنجاح، وأظهر معرفة بأساسيات توظيف Muse بمسؤولية في دعم العمل والتواصل.</p><div style="display:flex;justify-content:space-around;gap:20px;flex-wrap:wrap;margin-top:35px"><div><b>إعداد المعلمة</b><br>حياة الغامدي</div><div><b>مديرة المدرسة</b><br>عهود العتيبي</div></div><p style="margin-top:35px;color:#68409b">مع تمنياتنا لكم بمزيد من التميز والإبداع</p></div>
+<div class="actions no-print"><button class="secondary" onclick="go(4)">→ العودة للاختبار</button><button class="primary" onclick="window.print()">🖨️ تحميل / حفظ الشهادة PDF</button></div>
 </section>
 </main>
 <footer>محتوى تدريبي توعوي — استخدم الذكاء الاصطناعي بمسؤولية، واجعل خصوصية الطلاب أولوية.</footer>
 <script>
-let student='', school='';
-function show(n){for(let i=1;i<=5;i++)document.getElementById('s'+i).classList.toggle('hidden',i!==n);for(let i=1;i<=5;i++)document.getElementById('p'+i).classList.toggle('active',i<=n);window.scrollTo({top:0,behavior:'smooth'});}
-function start(){student=document.getElementById('name').value.trim();school=document.getElementById('school').value.trim();if(!student||!school){alert('فضلاً أدخل اسمك واسم المدرسة للمتابعة.');return;}show(2);}
+// بعد نشر خدمة Google Apps Script ضعي رابطها هنا.
+const API_URL = "https://script.google.com/macros/s/AKfycbyt8z5_9T-Vo3LnviTBSLfqVAU76WjcGP1UbggsELQDdEgeksysIPypMGdFdNfIMan_/exec";
+const PRE_ANS={p1:"b",p2:"a",p3:"b",p4:"c"};
+const POST_ANS={q1:"b",q2:"a",q3:"b",q4:"b",q5:"c",q6:"b",q7:"a",q8:"c"};
+let participantId=localStorage.getItem("museParticipantId")||crypto.randomUUID();
+let preScore=null, gamePassed=false, postScore=null;
+localStorage.setItem("museParticipantId",participantId);
+async function sendData(payload){if(!API_URL)return {ok:false,local:true};try{await fetch(API_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});return {ok:true};}catch(e){return {ok:false,error:String(e)};}}
+function loadStats(){if(!API_URL){document.getElementById("statsNote").textContent="الإحصاءات المشتركة لن تعمل حتى تنشرين خدمة Google Apps Script وتضعي رابطها في API_URL داخل الملف. لا نعرض أرقامًا تجريبية.";return;}window.museStatsCallback=function(s){document.getElementById("statCount").textContent=s.count??0;document.getElementById("statPre").textContent=(s.preAverage??0)+"%";document.getElementById("statPost").textContent=(s.postAverage??0)+"%";document.getElementById("statGain").textContent=(s.gain??0)+" نقطة";document.getElementById("statsNote").textContent="آخر تحديث: "+(s.updatedAt||"الآن")+" — النتائج مجهولة الهوية.";};const old=document.getElementById("museStatsScript");if(old)old.remove();const script=document.createElement("script");script.id="museStatsScript";script.src=API_URL+"?action=stats&callback=museStatsCallback";script.onerror=()=>document.getElementById("statsNote").textContent="تعذر تحميل الإحصاءات. تحققي من نشر رابط قاعدة البيانات.";document.body.appendChild(script);}
+function show(n){for(let i=1;i<=5;i++)document.getElementById('s'+i).classList.toggle('hidden',i!==n);for(let i=1;i<=5;i++)document.getElementById('p'+i).classList.toggle('active',i<=n);window.scrollTo({top:0,behavior:'smooth'});if(n===5)loadStats();}
+function scoreForm(answers){let score=0;for(const q in answers){const x=document.querySelector('input[name="'+q+'"]:checked');if(x&&x.value===answers[q])score++;}return {score,total:Object.keys(answers).length};}
+async function start(){if(document.querySelectorAll('#preQuiz input:checked').length!==4){alert('أجيبي عن جميع أسئلة الاختبار القبلي.');return;}preScore=scoreForm(PRE_ANS).score;const result=await sendData({type:"pre",participantId,score:preScore,total:4});if(!result.ok&&!result.local){alert("تعذر حفظ الاختبار القبلي. حاولي مرة أخرى.");return;}show(2);}
 function go(n){show(n);}
-function checkGame(){let a={g1:'b',g2:'a',g3:'b',g4:'b'},score=0;for(let q in a){let x=document.querySelector('input[name="'+q+'"]:checked');if(x&&x.value===a[q])score++;}let f=document.getElementById('gameFeedback');if(score>=3){f.textContent='ممتاز! حصلتِ على '+score+' من 4 نقاط. انتقلي إلى اختبار المعرفة.';f.style.color='#168b55';}else{f.textContent='نتيجتك '+score+' من 4. حاولي مرة أخرى، وتذكري وضوح الطلب وحماية الخصوصية.';f.style.color='#a45a20';}}
-function grade(){let a={q1:'b',q2:'a',q3:'b',q4:'b',q5:'c',q6:'b',q7:'a',q8:'c'},score=0;for(let q in a){let x=document.querySelector('input[name="'+q+'"]:checked');if(x&&x.value===a[q])score++;}let f=document.getElementById('feedback');if(score>=6){f.textContent='أحسنت! نتيجتك '+score+' من 8 — اجتزتِ الاختبار بنجاح.';f.style.color='#168b55';document.getElementById('certName').textContent=student;document.getElementById('certSchool').textContent=school;setTimeout(()=>show(5),900);}else{f.textContent='نتيجتك '+score+' من 8. تحتاجين إلى 6 إجابات صحيحة. راجعي المرحلة الثانية ثم أعيدي المحاولة.';f.style.color='#a45a20';}}
+function checkGame(){let a={g1:'b',g2:'a',g3:'b',g4:'b'},r=scoreForm(a),f=document.getElementById('gameFeedback');if(r.score>=3){gamePassed=true;f.textContent='ممتاز! حصلتِ على '+r.score+' من 4 نقاط. انتقلي إلى الاختبار البعدي.';f.style.color='#168b55';}else{f.textContent='نتيجتك '+r.score+' من 4. حاولي مرة أخرى.';f.style.color='#a45a20';}}
+async function grade(){if(!gamePassed){alert("أكملي لعبة المواقف أولًا.");return;}if(document.querySelectorAll('#quiz input:checked').length!==8){alert('أجيبي عن جميع أسئلة الاختبار البعدي.');return;}postScore=scoreForm(POST_ANS).score;const f=document.getElementById('feedback');const saved=await sendData({type:"post",participantId,preScore,postScore,total:8});if(postScore>=6){f.textContent='أحسنتِ! نتيجتك '+postScore+' من 8 — اجتزتِ الاختبار.';f.style.color='#168b55';if(!saved.ok&&!saved.local){f.textContent+=" تعذر حفظ النتيجة في الإحصاءات المشتركة؛ يرجى إعادة المحاولة لاحقًا.";return;}setTimeout(()=>show(5),700);}else{f.textContent='نتيجتك '+postScore+' من 8. لم تصلي لدرجة الاجتياز (6 من 8)، لكن نتيجتك ستُحتسب ضمن الإحصاءات العامة. راجعي الشرح وأعيدي المحاولة.';f.style.color='#a45a20';}}
 </script>
 </body></html>
