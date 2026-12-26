@@ -208,9 +208,35 @@ async function sendData(payload){if(!API_URL)return {ok:false,local:true};try{aw
 function loadStats(){if(!API_URL){document.getElementById("statsNote").textContent="الإحصاءات المشتركة لن تعمل حتى تنشرين خدمة Google Apps Script وتضعي رابطها في API_URL داخل الملف. لا نعرض أرقامًا تجريبية.";return;}window.museStatsCallback=function(s){document.getElementById("statCount").textContent=s.count??0;document.getElementById("statPre").textContent=(s.preAverage??0)+"%";document.getElementById("statPost").textContent=(s.postAverage??0)+"%";document.getElementById("statGain").textContent=(s.gain??0)+" نقطة";document.getElementById("statsNote").textContent="آخر تحديث: "+(s.updatedAt||"الآن")+" — النتائج مجهولة الهوية.";};const old=document.getElementById("museStatsScript");if(old)old.remove();const script=document.createElement("script");script.id="museStatsScript";script.src=API_URL+"?action=stats&callback=museStatsCallback";script.onerror=()=>document.getElementById("statsNote").textContent="تعذر تحميل الإحصاءات. تحققي من نشر رابط قاعدة البيانات.";document.body.appendChild(script);}
 function show(n){for(let i=1;i<=5;i++)document.getElementById('s'+i).classList.toggle('hidden',i!==n);for(let i=1;i<=5;i++)document.getElementById('p'+i).classList.toggle('active',i<=n);window.scrollTo({top:0,behavior:'smooth'});if(n===5)loadStats();}
 function scoreForm(answers){let score=0;for(const q in answers){const x=document.querySelector('input[name="'+q+'"]:checked');if(x&&x.value===answers[q])score++;}return {score,total:Object.keys(answers).length};}
-async function start(){if(document.querySelectorAll('#preQuiz input:checked').length!==6){alert('أجيبي عن جميع أسئلة الاختبار القبلي.');return;}preScore=scoreForm(PRE_ANS).score;const result=await sendData({type:"pre",participantId,score:preScore,total:4});if(!result.ok&&!result.local){alert("تعذر حفظ الاختبار القبلي. حاولي مرة أخرى.");return;}show(2);}
+function start(){
+  const answered=document.querySelectorAll('#preQuiz input:checked').length;
+  if(answered!==6){alert('أجيبي عن جميع أسئلة الاختبار القبلي.');return;}
+  preScore=scoreForm(PRE_ANS).score;
+  // الانتقال لا يعتمد على استجابة خادم الإحصاءات؛ نحاول الحفظ في الخلفية.
+  sendData({type:"pre",participantId,score:preScore,total:6}).catch(()=>{});
+  show(2);
+}
 function go(n){show(n);}
 function checkGame(){let a={g1:'b',g2:'a',g3:'b',g4:'b'},r=scoreForm(a),f=document.getElementById('gameFeedback');if(r.score>=3){gamePassed=true;f.textContent='ممتاز! حصلتِ على '+r.score+' من 4 نقاط. انتقلي إلى الاختبار البعدي.';f.style.color='#168b55';}else{f.textContent='نتيجتك '+r.score+' من 4. حاولي مرة أخرى.';f.style.color='#a45a20';}}
-async async function grade(){if(!gamePassed){alert("أكملي لعبة المواقف أولًا.");return;}if(document.querySelectorAll('#quiz input:checked').length!==6){alert('أجيبي عن جميع أسئلة الاختبار البعدي.');return;}postScore=scoreForm(POST_ANS).score;const f=document.getElementById('feedback');const saved=await sendData({type:"post",participantId,preScore,postScore,total:8});if(postScore>=4){f.textContent='أحسنتِ! نتيجتك '+postScore+' من 6 — اجتزتِ الاختبار.';f.style.color='#168b55';if(!saved.ok&&!saved.local){f.textContent+=" تعذر حفظ النتيجة في الإحصاءات المشتركة؛ يرجى إعادة المحاولة لاحقًا.";return;}setTimeout(()=>show(5),700);}else{f.textContent='نتيجتك '+postScore+' من 6. لم تصلي لدرجة الاجتياز (6 من 8)، لكن نتيجتك ستُحتسب ضمن الإحصاءات العامة. راجعي الشرح وأعيدي المحاولة.';f.style.color='#a45a20';}}
+function grade(){
+  if(!gamePassed){alert("أكملي لعبة المواقف أولًا.");return;}
+  const answered=document.querySelectorAll('#quiz input:checked').length;
+  if(answered!==6){alert('أجيبي عن جميع أسئلة الاختبار البعدي.');return;}
+  postScore=scoreForm(POST_ANS).score;
+  const f=document.getElementById('feedback');
+  const cert=document.querySelector('.certificate');
+  sendData({type:"post",participantId,preScore,postScore,total:6}).catch(()=>{});
+  if(postScore>=4){
+    f.textContent='أحسنتِ! نتيجتك '+postScore+' من 6 — اجتزتِ الاختبار.';
+    f.style.color='#168b55';
+    if(cert) cert.style.display='block';
+  }else{
+    f.textContent='نتيجتك '+postScore+' من 6. لم تصلي لدرجة الاجتياز (4 من 6). ستظهر لك الإحصاءات العامة، ويمكنك مراجعة الشرح وإعادة المحاولة.';
+    f.style.color='#a45a20';
+    if(cert) cert.style.display='none';
+  }
+  // الانتقال إلى صفحة الإحصاءات حتى عند عدم الاجتياز.
+  setTimeout(()=>show(5),500);
+}
 </script>
 </body></html>
