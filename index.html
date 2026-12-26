@@ -39,16 +39,53 @@ button{border:0;border-radius:13px;padding:12px 22px;font:inherit;font-weight:bo
 .certificate h2{font-size:32px;color:#98702c}.certname{font-size:27px;font-weight:bold;color:var(--teal);border-bottom:1px solid #c6a45c;display:inline-block;padding:4px 24px}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 @media print{body{background:white}.no-print,header,.progress,.steps,footer{display:none!important}main{margin:0;max-width:none}.card{box-shadow:none;border:0;padding:0}.certificate{min-height:90vh;display:flex;flex-direction:column;justify-content:center}}
+
+:root{--navy:#17324d;--teal:#168b83;--mint:#e9f7f3;--gold:#e9b95b;--ink:#263746;--muted:#637585;--paper:#fff;--line:#dce8e7}
+body{background:radial-gradient(circle at 8% 8%,#e2f4ef 0,transparent 28%),linear-gradient(145deg,#f1faf8,#f7f5ee)}
+header{position:relative;overflow:hidden;background:linear-gradient(115deg,rgba(16,43,67,.96),rgba(22,112,111,.91)),url('https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1600&q=85') center/cover}
+header:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #ffffff30;border-radius:50%;left:-65px;top:-95px;box-shadow:0 0 0 24px #ffffff0c,0 0 0 48px #ffffff08}
+.header-inner{position:relative;z-index:1;max-width:850px;margin:auto}
+.header-mark{font-size:38px;margin-bottom:4px;filter:drop-shadow(0 5px 12px #0004)}
+.header-names{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px auto 0}
+.header-name{background:#ffffff18;border:1px solid #ffffff45;border-radius:14px;padding:8px 16px;min-width:175px;backdrop-filter:blur(5px)}
+.header-name small{display:block;color:#d9efed;font-size:12px}
+.header-name strong{font-size:15px;color:#fff}
+.hero-photo{width:100%;height:190px;object-fit:cover;border-radius:18px;margin:14px 0 4px;box-shadow:0 10px 24px #17324d20}
+.photo-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.photo-card{position:relative;overflow:hidden;border-radius:17px;min-height:150px;background:#dcebe7}
+.photo-card img{width:100%;height:160px;object-fit:cover;display:block}
+.photo-card span{position:absolute;right:10px;bottom:10px;background:#102b43dc;color:#fff;border-radius:10px;padding:5px 10px;font-size:13px}
+.staff-strip{margin:18px auto 0;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.staff-pill{background:#ffffff14;border:1px solid #ffffff35;border-radius:999px;padding:5px 13px;font-size:13px}
+.card{box-shadow:0 15px 38px #17324d16}
+.tile{transition:transform .2s,box-shadow .2s}
+.tile:hover{transform:translateY(-3px);box-shadow:0 9px 20px #17324d12}
+button{transition:transform .15s,filter .15s}
+button:hover{filter:brightness(1.04);transform:translateY(-1px)}
+@media(max-width:520px){.photo-grid{grid-template-columns:1fr}.photo-card img{height:145px}.hero-photo{height:150px}.header-name{min-width:145px}}
+
 </style>
 </head>
 <body>
-<header><span class="tag">رحلة تعلم تفاعلية • ٣ مراحل</span><h1>المعلم الذكي مع Muse</h1><p>اكتشف كيف تستفيد من Muse عبر واتساب في التواصل والتخطيط التربوي</p></header>
+<header><div class="header-inner">
+<div class="header-mark">✦ 📚 ✦</div>
+<span class="tag">رحلة تعلم تفاعلية • ٣ مراحل</span>
+<h1>المعلم الذكي مع Muse</h1>
+<p>رحلة ملهمة نحو توظيف الذكاء الاصطناعي في التعليم</p>
+<div class="header-names">
+<div class="header-name"><small>إعداد المعلمة</small><strong>حياة الغامدي</strong></div>
+<div class="header-name"><small>مديرة المدرسة</small><strong>عهود العتيبي</strong></div>
+</div>
+<div class="staff-strip"><span class="staff-pill">تعلم تفاعلي</span><span class="staff-pill">تطبيقات عملية</span><span class="staff-pill">شهادة إنجاز</span></div>
+</div></header>
 <main>
 <div class="progress no-print"><span id="p1" class="active"></span><span id="p2"></span><span id="p3"></span></div>
 <div class="steps no-print"><div><b>١</b>بيانات المتدرب</div><div><b>٢</b>تعرّف على Muse</div><div><b>٣</b>التحدي التفاعلي</div><div><b>★</b>الشهادة</div></div>
 
 <section class="card" id="s1">
-<h2>أهلًا بك في رحلة Muse!</h2><p class="lead">ابدأ بإدخال بياناتك، ثم انتقل بين المراحل حتى تحصل على شهادتك.</p>
+<h2>أهلًا بك في رحلة Muse!</h2>
+<img class="hero-photo" src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1200&q=85" alt="بيئة تعليمية وكتب وأدوات تعلم" loading="lazy">
+<p class="lead">ابدأ بإدخال بياناتك، ثم انتقل بين المراحل حتى تحصل على شهادتك.</p>
 <label for="name">اسم المعلم / المعلمة</label><input id="name" autocomplete="name" placeholder="اكتب اسمك الكامل">
 <label for="school">اسم المدرسة</label><input id="school" placeholder="اكتب اسم المدرسة">
 <div class="note" style="margin-top:18px">الهدف: توظيف مساعد Muse للذكاء الاصطناعي في إعداد رسائل واضحة، وتنظيم الأفكار، ودعم التواصل المهني مع الطلاب وأولياء الأمور.</div>
@@ -57,6 +94,10 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 
 <section class="card hidden" id="s2">
 <h2>المرحلة الأولى: تعرّف على Muse</h2><p class="lead">Muse مساعد ذكي من Meta يمكنك محادثته، وتوجيهه لإنجاز مهام وفق التعليمات والمعلومات التي تشاركها معه.</p>
+<div class="photo-grid">
+<div class="photo-card"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=85" alt="التقنية والتعلم الرقمي" loading="lazy"><span>التقنية في خدمة التعليم</span></div>
+<div class="photo-card"><img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=900&q=85" alt="التخطيط والكتابة التعليمية" loading="lazy"><span>التخطيط والإبداع</span></div>
+</div>
 <div class="grid">
 <div class="tile"><div class="emoji">✍️</div><h3>صياغة الرسائل</h3><p>حوّل النقاط المختصرة إلى رسالة مهذبة وواضحة لولي الأمر.</p></div>
 <div class="tile"><div class="emoji">📚</div><h3>دعم التعلم</h3><p>اقترح أسئلة مراجعة وأنشطة مناسبة لمستوى الطلاب.</p></div>
