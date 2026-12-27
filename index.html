@@ -38,19 +38,22 @@ button{border:0;border-radius:13px;padding:12px 22px;font:inherit;font-weight:bo
 .certificate{border:8px double #b99adf;padding:25px;text-align:center;background:#fffdf6;border-radius:10px}
 .certificate h2{font-size:32px;color:#68409b}.certname{font-size:27px;font-weight:bold;color:var(--teal);border-bottom:1px solid #b99adf;display:inline-block;padding:4px 24px}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
-@page{size:A4 portrait;margin:10mm}
+@page{size:A4 portrait;margin:8mm}
 @media print{
   html,body{background:#fff!important;margin:0!important;padding:0!important;width:100%!important;min-height:0!important}
+  body{ -webkit-print-color-adjust:exact!important; print-color-adjust:exact!important; }
   body *{visibility:hidden!important}
-  #s5{display:block!important;visibility:visible!important;position:static!important;margin:0!important;padding:0!important;border:0!important;background:#fff!important;box-shadow:none!important}
-  #s5>.certificate,#s5>.certificate *{visibility:visible!important}
-  #s5>*:not(.certificate){display:none!important}
-  #s5>.certificate{display:flex!important;position:relative!important;box-sizing:border-box!important;width:100%!important;min-height:0!important;height:265mm!important;max-height:265mm!important;margin:0!important;padding:22mm 14mm!important;border:8px double #b99adf!important;border-radius:0!important;background:#fdfaff!important;box-shadow:none!important;flex-direction:column!important;justify-content:center!important;break-inside:avoid!important;page-break-inside:avoid!important;overflow:hidden!important}
-  #s5>.certificate h2{font-size:30px!important}
-  #s5>.certificate p{break-inside:avoid!important;page-break-inside:avoid!important}
+  #s5{display:block!important;visibility:visible!important;position:static!important;margin:0!important;padding:0!important;border:0!important;background:#fff!important;box-shadow:none!important;width:100%!important}
+  #s5>.certificate{visibility:visible!important;display:flex!important;position:relative!important;width:100%!important;height:275mm!important;min-height:0!important;max-height:275mm!important;box-sizing:border-box!important;margin:0 auto!important;padding:13mm 12mm!important;border:7px double #b99adf!important;border-radius:0!important;background:#fdfaff!important;box-shadow:none!important;flex-direction:column!important;justify-content:center!important;align-items:stretch!important;overflow:hidden!important;break-before:avoid!important;break-after:avoid!important;break-inside:avoid!important;page-break-before:avoid!important;page-break-after:avoid!important;page-break-inside:avoid!important}
+  #s5>.certificate *{visibility:visible!important}
+  #s5>.certificate .no-print{display:none!important;visibility:hidden!important}
+  #s5>.certificate h2{font-size:29px!important;margin:4mm 0!important}
+  #s5>.certificate p{font-size:15px!important;margin:5mm 0!important;break-inside:avoid!important;page-break-inside:avoid!important}
+  #s5>.certificate>div[style*="justify-content:space-around"]{margin-top:12mm!important}
+  #s5>.certificate~*{display:none!important}
   main{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+  header,footer,.progress,.steps,.actions,.stats-divider{display:none!important}
 }
-
 :root{--navy:#4b247c;--teal:#8b5cf6;--mint:#f1eafe;--gold:#c4a1ff;--ink:#302344;--muted:#746786;--paper:#fff;--line:#e4d8f3}
 body{background:radial-gradient(circle at 8% 8%,#efe5ff 0,transparent 30%),linear-gradient(145deg,#f8f3ff,#f3edfb)}
 header{position:relative;overflow:hidden;background:linear-gradient(115deg,rgba(55,25,94,.97),rgba(126,77,190,.93)),url('https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1600&q=85') center/cover}
@@ -207,6 +210,7 @@ header{background:linear-gradient(115deg,rgba(55,25,94,.97),rgba(126,77,190,.93)
 
 <section class="card hidden" id="s5">
 <div class="certificate"><div style="font-size:42px">🏅</div><p style="color:#68409b;font-weight:bold;letter-spacing:2px">شهادة اجتياز</p><h2>المعلم الذكي مع Muse</h2><p>تشهد إدارة عمار بن ياسر للطفولة المبكرة بأن المتدربة:</p><label class="no-print" for="certNameInput">اكتبي اسم المتدربة لإصدار الشهادة (لا يُرسل إلى الإحصاءات)</label><input class="no-print" id="certNameInput" placeholder="اسم المتدربة" oninput="document.getElementById('certName').textContent=this.value.trim()||'اسم المتدربة'"><div class="certname" id="certName">اسم المتدربة</div><p>قد أتمّت مراحل الرحلة التعليمية الخمس، واجتازت لعبة المواقف والاختبار البعدي بنجاح، وأظهرت معرفة بأساسيات توظيف Muse بمسؤولية في دعم العمل والتواصل.</p><p>نبارك لكِ هذا الإنجاز، ونتمنى لكِ دوام التميز والإبداع.</p><div style="display:flex;justify-content:space-around;gap:20px;flex-wrap:wrap;margin-top:35px"><div><b>إعداد المعلمة</b><br>حياة الغامدي</div><div><b>مديرة المدرسة</b><br>عهود العتيبي</div></div></div>
+<div class="certificate-actions no-print" style="display:flex;justify-content:center;margin:14px 0 22px"><button class="primary" onclick="downloadCertificate()">🖨️ تحميل الشهادة PDF</button></div>
 <div class="stats-divider no-print" style="margin:28px 0;border-top:1px solid var(--line)"></div>
 <h2>إحصاءات البرنامج العامة</h2>
 <p class="lead">تُعرض النتائج مجمّعة فقط دون أسماء أو إجابات فردية.</p>
@@ -225,7 +229,7 @@ header{background:linear-gradient(115deg,rgba(55,25,94,.97),rgba(126,77,190,.93)
 <div class="stats-section"><h3>توزيع درجات الاختبار البعدي (من 8)</h3><div class="dist-grid" id="postDistribution"></div></div>
 <div class="stats-section"><h3>عدد المشاركات حسب اليوم</h3><div class="daily-list" id="dailyStats"></div></div>
 
-<div class="actions no-print"><button class="secondary" onclick="go(4)">→ العودة للاختبار</button><button class="primary" onclick="window.print()">🖨️ تحميل / حفظ الشهادة PDF</button></div>
+<div class="actions no-print"><button class="secondary" onclick="go(4)">→ العودة للاختبار</button></div>
 </section>
 </main>
 <footer>محتوى تدريبي توعوي — استخدم الذكاء الاصطناعي بمسؤولية، واجعل خصوصية الطلاب أولوية.</footer>
@@ -300,6 +304,9 @@ function grade(){
   }
   // الانتقال إلى صفحة الإحصاءات حتى عند عدم الاجتياز.
   setTimeout(()=>show(5),500);
+}
+function downloadCertificate(){
+  window.print();
 }
 </script>
 </body></html>
