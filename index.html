@@ -86,6 +86,14 @@ header{background:linear-gradient(115deg,rgba(55,25,94,.97),rgba(126,77,190,.93)
 .certname{color:#7c3aed}
 .muse-cover{background:#f5efff;border-color:#e4d7f3}
 .photo-card{background:#eee5f8}
+
+.stats-section{margin:18px 0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px}
+.stats-section h3{margin-top:0}.bar-row{display:grid;grid-template-columns:115px 1fr 48px;gap:9px;align-items:center;margin:10px 0;font-size:13px}
+.bar-track{height:12px;background:#eee7f7;border-radius:99px;overflow:hidden}.bar-fill{height:100%;background:linear-gradient(90deg,#9b72d0,#6d3ca0);border-radius:99px;width:0;transition:width .3s}
+.dist-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(52px,1fr));gap:8px}.dist-item{background:#f7f2fc;border-radius:10px;padding:8px 4px;text-align:center;font-size:12px}.dist-item b{display:block;color:var(--navy);font-size:18px}
+.daily-list{display:grid;gap:7px}.daily-row{display:grid;grid-template-columns:100px 1fr 28px;gap:8px;align-items:center;font-size:12px}
+@media(max-width:520px){.bar-row{grid-template-columns:92px 1fr 40px}.daily-row{grid-template-columns:85px 1fr 25px}}
+
 </style>
 </head>
 <body>
@@ -190,7 +198,19 @@ header{background:linear-gradient(115deg,rgba(55,25,94,.97),rgba(126,77,190,.93)
 <h2>إحصاءات البرنامج العامة</h2>
 <p class="lead">تُعرض النتائج مجمّعة فقط دون أسماء أو إجابات فردية.</p>
 <div class="grid" id="statsGrid"><div class="tile"><h3 id="statTotal">—</h3><p>إجمالي المشاركين</p></div><div class="tile"><h3 id="statCount">—</h3><p>أكملوا الاختبارين</p></div><div class="tile"><h3 id="statPreCount">—</h3><p>أكملوا القبلي</p></div><div class="tile"><h3 id="statPostCount">—</h3><p>أكملوا البعدي</p></div><div class="tile"><h3 id="statPre">—</h3><p>متوسط الاختبار القبلي</p></div><div class="tile"><h3 id="statPost">—</h3><p>متوسط الاختبار البعدي</p></div><div class="tile"><h3 id="statGain">—</h3><p>مقدار التحسن</p></div><div class="tile"><h3 id="statPass">—</h3><p>اجتازوا الاختبار البعدي</p></div><div class="tile"><h3 id="statFail">—</h3><p>لم يجتازوا الاختبار البعدي</p></div><div class="tile"><h3 id="statPassRate">—</h3><p>نسبة الاجتياز</p></div></div>
-<div class="note" id="statsNote">الإحصاءات المشتركة تحتاج ربط قاعدة البيانات ونشر خدمة الاستقبال.</div>
+<div class="note" id="statsNote">جارٍ تحميل الإحصاءات...</div>
+<div class="grid">
+ <div class="tile"><h3 id="statCompletionRate">0%</h3><p>نسبة إكمال الاختبارين</p></div>
+ <div class="tile"><h3 id="statPreMedian">0%</h3><p>وسيط نتيجة الاختبار القبلي</p></div>
+ <div class="tile"><h3 id="statPostMedian">0%</h3><p>وسيط نتيجة الاختبار البعدي</p></div>
+ <div class="tile"><h3 id="statPreRange">0 – 0</h3><p>أقل وأعلى درجة قبلية</p></div>
+ <div class="tile"><h3 id="statPostRange">0 – 0</h3><p>أقل وأعلى درجة بعدية</p></div>
+ <div class="tile"><h3 id="statFailRate">0%</h3><p>نسبة عدم الاجتياز</p></div>
+</div>
+<div class="stats-section"><h3>مقارنة متوسط الأداء</h3><div class="bar-row"><span>الاختبار القبلي</span><div class="bar-track"><div class="bar-fill" id="preAverageBar"></div></div><b id="preAverageLabel">0%</b></div><div class="bar-row"><span>الاختبار البعدي</span><div class="bar-track"><div class="bar-fill" id="postAverageBar"></div></div><b id="postAverageLabel">0%</b></div><div class="bar-row"><span>نسبة الاجتياز</span><div class="bar-track"><div class="bar-fill" id="passRateBar"></div></div><b id="passRateLabel">0%</b></div><div class="bar-row"><span>نسبة الإكمال</span><div class="bar-track"><div class="bar-fill" id="completionRateBar"></div></div><b id="completionRateLabel">0%</b></div></div>
+<div class="stats-section"><h3>توزيع درجات الاختبار القبلي (من 4)</h3><div class="dist-grid" id="preDistribution"></div></div>
+<div class="stats-section"><h3>توزيع درجات الاختبار البعدي (من 8)</h3><div class="dist-grid" id="postDistribution"></div></div>
+<div class="stats-section"><h3>عدد المشاركات حسب اليوم</h3><div class="daily-list" id="dailyStats"></div></div>
 <div class="certificate"><div style="font-size:42px">🏅</div><p style="color:#68409b;font-weight:bold;letter-spacing:2px">شهادة اجتياز</p><h2>المعلم الذكي مع Muse</h2><p>تشهد إدارة المدرسة بأن</p><label class="no-print" for="certNameInput">اكتبي اسمك للشهادة فقط (لا يُرسل مع إجابات الاختبار)</label><input class="no-print" id="certNameInput" placeholder="اسم المتدربة" oninput="document.getElementById('certName').textContent=this.value||'اسم المتدربة'"><div class="certname" id="certName">اسم المتدربة</div><p>يسرّنا إتمامك رحلة التعلم التفاعلية.</p><p>قد أتم المراحل الخمس واجتاز الألعاب والاختبار التفاعلي بنجاح، وأظهر معرفة بأساسيات توظيف Muse بمسؤولية في دعم العمل والتواصل.</p><div style="display:flex;justify-content:space-around;gap:20px;flex-wrap:wrap;margin-top:35px"><div><b>إعداد المعلمة</b><br>حياة الغامدي</div><div><b>مديرة المدرسة</b><br>عهود العتيبي</div></div><p style="margin-top:35px;color:#68409b">مع تمنياتنا لكم بمزيد من التميز والإبداع</p></div>
 <div class="actions no-print"><button class="secondary" onclick="go(4)">→ العودة للاختبار</button><button class="primary" onclick="window.print()">🖨️ تحميل / حفظ الشهادة PDF</button></div>
 </section>
@@ -198,14 +218,30 @@ header{background:linear-gradient(115deg,rgba(55,25,94,.97),rgba(126,77,190,.93)
 <footer>محتوى تدريبي توعوي — استخدم الذكاء الاصطناعي بمسؤولية، واجعل خصوصية الطلاب أولوية.</footer>
 <script>
 // بعد نشر خدمة Google Apps Script ضعي رابطها هنا.
-const API_URL = "https://script.google.com/macros/s/AKfycbxAKYUrF3slmTGfw4KWhf7vvuWfP2PfqskwwVQx8BXtYemd9NUmjEmvPjoKc6IsBP3wkA/exec";
+const API_URL = "https://script.google.com/macros/s/AKfycbwk07A0zc8kcyi1nEFWNJsrvoJBwwQ7vG_7mqITp8nWDnrr1L3zLpABetSNSuQCMvTZTw/exec";
 const PRE_ANS={p1:"b",p2:"a",p3:"b",p4:"c"};
 const POST_ANS={q1:"b",q2:"a",q3:"b",q4:"b",q5:"c",q6:"b",q7:"a",q8:"c"};
 let participantId=localStorage.getItem("museParticipantId")||crypto.randomUUID();
 let preScore=null, gamePassed=false, postScore=null;
 localStorage.setItem("museParticipantId",participantId);
 async function sendData(payload){if(!API_URL)return {ok:false,local:true};try{await fetch(API_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});return {ok:true};}catch(e){return {ok:false,error:String(e)};}}
-function loadStats(){if(!API_URL){document.getElementById("statsNote").textContent="الإحصاءات المشتركة غير مفعلة.";return;}window.museStatsCallback=function(s){const put=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};put("statTotal",s.totalParticipants??s.count??0);put("statCount",s.completedCount??s.count??0);put("statPreCount",s.preCount??0);put("statPostCount",s.postCount??0);put("statPre",(s.preAverage??0)+"%");put("statPost",(s.postAverage??0)+"%");put("statGain",(s.gain??0)+" نقطة");put("statPass",s.passCount??0);put("statFail",s.failCount??0);put("statPassRate",(s.passRate??0)+"%");document.getElementById("statsNote").textContent="آخر تحديث: "+(s.updatedAt||"الآن")+" — تشمل النتائج القديمة والجديدة، دون أسماء.";};const old=document.getElementById("museStatsScript");if(old)old.remove();const script=document.createElement("script");script.id="museStatsScript";script.src=API_URL+"?action=stats&callback=museStatsCallback";script.onerror=()=>document.getElementById("statsNote").textContent="تعذر تحميل الإحصاءات. تحققي من نشر رابط قاعدة البيانات.";document.body.appendChild(script);}
+function loadStats(){
+ if(!API_URL){document.getElementById("statsNote").textContent="الإحصاءات المشتركة غير مفعلة.";return;}
+ window.museStatsCallback=function(s){
+  if(!s || s.ok!==true){document.getElementById("statsNote").textContent="تعذر قراءة الإحصاءات.";return;}
+  const put=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
+  const bar=(id,labelId,value)=>{const n=Math.max(0,Math.min(100,Number(value)||0));const el=document.getElementById(id);if(el)el.style.width=n+"%";put(labelId,n+"%");};
+  put("statTotal",s.totalParticipants??0);put("statCount",s.completedCount??0);put("statPreCount",s.preCount??0);put("statPostCount",s.postCount??0);
+  put("statPre",(s.preAverage??0)+"%");put("statPost",(s.postAverage??0)+"%");put("statGain",(s.gain??0)+" نقطة مئوية");put("statPass",s.passCount??0);put("statFail",s.failCount??0);put("statPassRate",(s.passRate??0)+"%");
+  put("statCompletionRate",(s.completionRate??0)+"%");put("statPreMedian",(s.preMedian??0)+"%");put("statPostMedian",(s.postMedian??0)+"%");put("statPreRange",(s.preMin??0)+" – "+(s.preMax??0));put("statPostRange",(s.postMin??0)+" – "+(s.postMax??0));put("statFailRate",(s.failRate??0)+"%");
+  bar("preAverageBar","preAverageLabel",s.preAverage);bar("postAverageBar","postAverageLabel",s.postAverage);bar("passRateBar","passRateLabel",s.passRate);bar("completionRateBar","completionRateLabel",s.completionRate);
+  const renderDist=(id,data,max)=>{const box=document.getElementById(id);if(!box)return;box.innerHTML="";for(let i=0;i<=max;i++){const item=document.createElement("div");item.className="dist-item";const count=data&&data[String(i)]!==undefined?data[String(i)]:0;item.innerHTML="<span>درجة "+i+"</span><b>"+count+"</b>";box.appendChild(item);}};
+  renderDist("preDistribution",s.preDistribution,4);renderDist("postDistribution",s.postDistribution,8);
+  const daily=document.getElementById("dailyStats");if(daily){daily.innerHTML="";const items=Array.isArray(s.dailyData)?s.dailyData:[];const max=Math.max(1,...items.map(x=>Number(x.count)||0));if(!items.length){daily.textContent="لا توجد مشاركات مسجلة حتى الآن.";}else{items.forEach(x=>{const row=document.createElement("div");row.className="daily-row";const date=document.createElement("span");date.textContent=x.date;const track=document.createElement("div");track.className="bar-track";const fill=document.createElement("div");fill.className="bar-fill";fill.style.width=(Number(x.count)/max*100)+"%";track.appendChild(fill);const count=document.createElement("b");count.textContent=x.count;row.append(date,track,count);daily.appendChild(row);});}}
+  document.getElementById("statsNote").textContent="آخر تحديث: "+(s.updatedAt||"—")+" • تُحسب النتائج من المشاركات المجهولة المسجلة في الشيت.";
+ };
+ const old=document.getElementById("museStatsScript");if(old)old.remove();const script=document.createElement("script");script.id="museStatsScript";script.src=API_URL+"?action=stats&callback=museStatsCallback";script.onerror=()=>document.getElementById("statsNote").textContent="تعذر تحميل الإحصاءات. تحققي من نشر رابط قاعدة البيانات.";document.body.appendChild(script);
+}
 function show(n){for(let i=1;i<=5;i++)document.getElementById('s'+i).classList.toggle('hidden',i!==n);for(let i=1;i<=5;i++)document.getElementById('p'+i).classList.toggle('active',i<=n);window.scrollTo({top:0,behavior:'smooth'});if(n===5)loadStats();}
 function scoreForm(answers){let score=0;for(const q in answers){const x=document.querySelector('input[name="'+q+'"]:checked');if(x&&x.value===answers[q])score++;}return {score,total:Object.keys(answers).length};}
 function start(){
