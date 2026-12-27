@@ -38,7 +38,18 @@ button{border:0;border-radius:13px;padding:12px 22px;font:inherit;font-weight:bo
 .certificate{border:8px double #b99adf;padding:25px;text-align:center;background:#fffdf6;border-radius:10px}
 .certificate h2{font-size:32px;color:#68409b}.certname{font-size:27px;font-weight:bold;color:var(--teal);border-bottom:1px solid #b99adf;display:inline-block;padding:4px 24px}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
-@media print{#statsGrid,#statsNote,main>section#s5>h2,main>section#s5>.lead{display:none!important}body{background:white}.no-print,header,.progress,.steps,footer{display:none!important}main{margin:0;max-width:none}.card{box-shadow:none;border:0;padding:0}.certificate{min-height:90vh;display:flex;flex-direction:column;justify-content:center}}
+@page{size:A4 portrait;margin:10mm}
+@media print{
+  html,body{background:#fff!important;margin:0!important;padding:0!important;width:100%!important;min-height:0!important}
+  body *{visibility:hidden!important}
+  #s5{display:block!important;visibility:visible!important;position:static!important;margin:0!important;padding:0!important;border:0!important;background:#fff!important;box-shadow:none!important}
+  #s5>.certificate,#s5>.certificate *{visibility:visible!important}
+  #s5>*:not(.certificate){display:none!important}
+  #s5>.certificate{display:flex!important;position:relative!important;box-sizing:border-box!important;width:100%!important;min-height:0!important;height:265mm!important;max-height:265mm!important;margin:0!important;padding:22mm 14mm!important;border:8px double #b99adf!important;border-radius:0!important;background:#fdfaff!important;box-shadow:none!important;flex-direction:column!important;justify-content:center!important;break-inside:avoid!important;page-break-inside:avoid!important;overflow:hidden!important}
+  #s5>.certificate h2{font-size:30px!important}
+  #s5>.certificate p{break-inside:avoid!important;page-break-inside:avoid!important}
+  main{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+}
 
 :root{--navy:#4b247c;--teal:#8b5cf6;--mint:#f1eafe;--gold:#c4a1ff;--ink:#302344;--muted:#746786;--paper:#fff;--line:#e4d8f3}
 body{background:radial-gradient(circle at 8% 8%,#efe5ff 0,transparent 30%),linear-gradient(145deg,#f8f3ff,#f3edfb)}
